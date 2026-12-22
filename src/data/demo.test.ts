@@ -17,12 +17,20 @@ describe('demo wheel data', () => {
     }
   });
 
-  it('all demo places sit within 5.2 km of the default location', () => {
+  it('defaults to Ottawa, Ontario', () => {
+    expect(DEFAULT_LOCATION.label).toBe('Ottawa');
+    expect(DEFAULT_LOCATION.displayName).toContain('Ontario');
+    expect(DEFAULT_LOCATION.countryCode).toBe('ca');
+    expect(DEFAULT_LOCATION.lat).toBeCloseTo(45.42153, 3);
+    expect(DEFAULT_LOCATION.lon).toBeCloseTo(-75.69719, 3);
+  });
+
+  it('all demo places sit within 5.2 km of the Ottawa default location', () => {
     const places = createDemoPlaces(new Date('2026-06-15T16:00:00Z'));
     expect(places.length).toBeGreaterThanOrEqual(26);
     for (const place of places) {
       expect(place.distanceKm).toBeLessThan(5.2);
-      expect(DEFAULT_LOCATION.lat).toBeCloseTo(43.65348, 3);
+      expect(place.address).toContain('Ottawa');
     }
   });
 

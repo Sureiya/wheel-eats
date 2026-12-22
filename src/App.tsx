@@ -15,7 +15,7 @@ import { DEFAULT_LOCATION, createDemoPlaces } from './data/demo';
 import { GeocodeError, geocodeFirst, reverseLocation } from './lib/geocode';
 import { loadPlacesNear } from './lib/overpass';
 import { describeFilters, filterPlaces, pickWheelPlaces } from './lib/filters';
-import { formatLocalTime, getTimezone, timezoneCity } from './lib/hours';
+import { formatLocalTime, getTimezone } from './lib/hours';
 import { FinderPanel, type RadiusUnit } from './components/FinderPanel';
 import { WheelStage, WHEEL_LIMIT_OPTIONS } from './components/WheelStage';
 import { MapPanel } from './components/MapPanel';
@@ -202,7 +202,7 @@ export default function App() {
         setShuffleNonce((nonce) => nonce + 1);
         setDemoNotice(
           demo
-            ? "The live restaurant map couldn't be reached, so we loaded a sample Toronto wheel so you can still spin. Live data will return when the map does."
+            ? "The live restaurant map couldn't be reached, so we loaded a sample Ottawa wheel so you can still spin. Live data will return when the map does."
             : null,
         );
         if (demo) {
@@ -614,7 +614,7 @@ export default function App() {
               <span className="ticket-pill">
                 <Sparkles size={12} aria-hidden="true" /> {wheelPlaces.length} on the wheel
               </span>
-              <span>{timezoneCity(timezone)} time</span>
+              <span>{activeCityLabel} time</span>
             </div>
           </aside>
         </section>
