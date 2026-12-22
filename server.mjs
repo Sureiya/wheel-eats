@@ -101,7 +101,7 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Wheel Eats is serving ${ROOT} at http://${HOST}:${PORT}`);
+  console.log(`Wheel of Eats is serving ${ROOT} at http://${HOST}:${PORT}`);
 });
 
 const shutdown = () => {

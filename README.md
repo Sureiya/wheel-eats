@@ -1,12 +1,12 @@
-# Wheel Eats — Restaurant Roulette
+# Wheel of Eats — Restaurant Roulette
 
-A Wheel of Names–style web app for deciding where to eat. Enter a location, pick a radius and filters, and Wheel Eats pulls **live, currently open restaurants and food spots from OpenStreetMap**, then spins a roulette wheel to choose one.
+A Wheel of Names–style web app for deciding where to eat. Enter a location, pick a radius and filters, and Wheel of Eats pulls **live, currently open restaurants and food spots from OpenStreetMap**, then spins a roulette wheel to choose one.
 
 > **Live demo (GitHub Pages):** <https://sureiya.github.io/wheel-eats/>
 >
 > **Mirror (Tailscale Funnel):** <https://boxed-nix.bison-ray.ts.net:10000/>
 
-![Wheel Eats](https://img.shields.io/badge/data-OpenStreetMap-2a9d8f) ![Tests](https://img.shields.io/badge/tests-67%20passing-174d3b)
+![Wheel of Eats](https://img.shields.io/badge/data-OpenStreetMap-2a9d8f) ![Tests](https://img.shields.io/badge/tests-67%20passing-174d3b)
 
 ## What it does
 

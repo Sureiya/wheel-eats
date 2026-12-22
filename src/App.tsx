@@ -547,7 +547,7 @@ export default function App() {
     <div className={`app${isSpinning ? ' is-spinning' : ''}`} id="top">
       <header className="site-header">
         <div className="shell header-inner">
-          <a className="brand" href="#top" aria-label="Wheel Eats home">
+          <a className="brand" href="#top" aria-label="Wheel of Eats home">
             <span className="brand-mark" aria-hidden="true">
               <svg viewBox="0 0 64 64" width="38" height="38">
                 <rect width="64" height="64" rx="17" fill="#174D3B" />
@@ -563,7 +563,7 @@ export default function App() {
               </svg>
             </span>
             <span className="brand-text">
-              Wheel <span>Eats</span>
+              Wheel <span>of Eats</span>
             </span>
           </a>
 
@@ -751,7 +751,7 @@ export default function App() {
           </aside>
         </div>
 
-        <section className="steps" id="how-it-works" aria-label="How Wheel Eats works">
+        <section className="steps" id="how-it-works" aria-label="How Wheel of Eats works">
           <div className="steps-intro">
             <p className="eyebrow">
               <span className="eyebrow-line" aria-hidden="true" /> Zero indecision
@@ -803,7 +803,7 @@ export default function App() {
                 <circle cx="32" cy="32" r="6" fill="#FFF8EA" stroke="#1B1A17" strokeWidth="2.5" />
               </svg>
             </span>
-            <span>Wheel Eats</span>
+            <span>Wheel of Eats</span>
           </div>
           <p className="footer-copy">
             Made for the perpetually indecisive. Map data ©{' '}
