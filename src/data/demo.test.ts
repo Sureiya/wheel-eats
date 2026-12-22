@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { createDemoPlaces, DEFAULT_LOCATION } from './demo';
+import {
+  createDemoPlaces,
+  DEFAULT_LOCATION,
+  DEFAULT_RADIUS_KM,
+  DEMO_FALLBACK_MIN_RADIUS_KM,
+} from './demo';
 import { filterPlaces } from '../lib/filters';
 import { DEFAULT_FILTERS } from '../types';
 
@@ -32,6 +37,14 @@ describe('demo wheel data', () => {
       expect(place.distanceKm).toBeLessThan(5.2);
       expect(place.address).toContain('Ottawa');
     }
+  });
+
+  it('defaults to a 0.333 km radius and keeps enough sample spots for the 1.5 km fallback', () => {
+    expect(DEFAULT_RADIUS_KM).toBe(0.333);
+    expect(DEMO_FALLBACK_MIN_RADIUS_KM).toBe(1.5);
+    const places = createDemoPlaces(new Date('2026-06-15T16:00:00Z'));
+    const inFallback = places.filter((place) => place.distanceKm <= DEMO_FALLBACK_MIN_RADIUS_KM + 0.05);
+    expect(inFallback.length).toBeGreaterThanOrEqual(12);
   });
 
   it('supports a range of filters for the fallback wheel', () => {

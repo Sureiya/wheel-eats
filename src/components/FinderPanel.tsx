@@ -25,7 +25,7 @@ const MIN_RADIUS = 0.1;
 const RADIUS_STEP = 0.1;
 
 function roundRadius(value: number): number {
-  return Math.round(value * 100) / 100;
+  return Math.round(value * 1000) / 1000;
 }
 
 export type RadiusUnit = 'km' | 'mi';
@@ -259,7 +259,7 @@ export function FinderPanel({
                 step="any"
                 value={radiusDraft}
                 aria-label={`Exact search radius in ${unit === 'km' ? 'kilometers' : 'miles'}`}
-                title={`Type an exact radius (up to 2 decimals) or use ± for ${RADIUS_STEP} ${unit} steps`}
+                title={`Type an exact radius (up to 3 decimals) or use ± for ${RADIUS_STEP} ${unit} steps`}
                 onChange={(event) => handleDraftChange(event.target.value)}
                 onBlur={commitDraft}
                 onKeyDown={(event) => {

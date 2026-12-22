@@ -10,6 +10,12 @@ export const DEFAULT_LOCATION: LocationResult = {
   countryCode: 'ca',
 };
 
+/** Initial search radius for fresh visits, in kilometres (333 m). */
+export const DEFAULT_RADIUS_KM = 0.333;
+
+/** The sample fallback wheel never shrinks below this radius, so it stays useful. */
+export const DEMO_FALLBACK_MIN_RADIUS_KM = 1.5;
+
 interface DemoSeed {
   name: string;
   lat: number;

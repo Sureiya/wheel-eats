@@ -11,11 +11,11 @@ export function trimDecimals(value: number, decimals: number): string {
   return rounded.toFixed(decimals).replace(/\.?0+$/, '') || '0';
 }
 
-/** Radius readout: up to 2 decimals, trailing zeros removed (0.1 km … 25 km). */
+/** Radius readout: up to 3 decimals, trailing zeros removed (0.1 km … 25 km, e.g. 0.333 km). */
 export function formatRadius(km: number, unit: DistanceUnit = 'km'): string {
   if (!Number.isFinite(km)) return '';
   const value = unit === 'mi' ? km * 0.621371 : km;
-  return `${trimDecimals(value, 2)} ${unit}`;
+  return `${trimDecimals(value, 3)} ${unit}`;
 }
 
 /**

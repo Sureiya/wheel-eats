@@ -19,18 +19,20 @@ describe('trimDecimals', () => {
 });
 
 describe('formatRadius', () => {
-  it('keeps up to two decimals and drops unnecessary zeros', () => {
+  it('keeps up to three decimals and drops unnecessary zeros', () => {
     expect(formatRadius(5, 'km')).toBe('5 km');
     expect(formatRadius(0.1, 'km')).toBe('0.1 km');
+    expect(formatRadius(0.333, 'km')).toBe('0.333 km');
     expect(formatRadius(2.35, 'km')).toBe('2.35 km');
     expect(formatRadius(12.5, 'km')).toBe('12.5 km');
     expect(formatRadius(24.99, 'km')).toBe('24.99 km');
   });
 
   it('converts fine metric radii to miles', () => {
-    expect(formatRadius(5, 'mi')).toBe('3.11 mi');
+    expect(formatRadius(5, 'mi')).toBe('3.107 mi');
+    expect(formatRadius(0.333, 'mi')).toBe('0.207 mi');
     expect(formatRadius(3.1 / 0.621371, 'mi')).toBe('3.1 mi');
-    expect(formatRadius(0.1, 'mi')).toBe('0.06 mi');
+    expect(formatRadius(0.1, 'mi')).toBe('0.062 mi');
   });
 
   it('returns an empty string for invalid input', () => {

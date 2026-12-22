@@ -11,7 +11,12 @@ import {
   X,
 } from 'lucide-react';
 import { DEFAULT_FILTERS, type Filters, type LocationResult, type Place } from './types';
-import { DEFAULT_LOCATION, createDemoPlaces } from './data/demo';
+import {
+  DEFAULT_LOCATION,
+  DEFAULT_RADIUS_KM,
+  DEMO_FALLBACK_MIN_RADIUS_KM,
+  createDemoPlaces,
+} from './data/demo';
 import { GeocodeError, geocodeFirst, reverseLocation } from './lib/geocode';
 import { loadPlacesNear } from './lib/overpass';
 import { describeFilters, filterPlaces, pickWheelPlaces } from './lib/filters';
@@ -49,8 +54,16 @@ function loadPrefs(): Prefs {
   }
 }
 
+function round3(value: number): number {
+  return Math.round(value * 1000) / 1000;
+}
+
 function radiusToKm(value: number, unit: RadiusUnit): number {
   return unit === 'km' ? value : value * 1.609344;
+}
+
+function kmToRadiusValue(km: number, unit: RadiusUnit): number {
+  return round3(unit === 'km' ? km : km * 0.621371);
 }
 
 interface FetchedQuery {
@@ -68,7 +81,7 @@ export default function App() {
   const prefsRef = useRef<Prefs | null>(null);
   if (prefsRef.current === null) prefsRef.current = loadPrefs();
   const initialPrefs = prefsRef.current;
-  const initialRadiusValue = initialPrefs.unit === 'km' ? 5 : 3.1;
+  const initialRadiusValue = kmToRadiusValue(DEFAULT_RADIUS_KM, initialPrefs.unit);
   const initialRadiusKm = radiusToKm(initialRadiusValue, initialPrefs.unit);
 
   const [unit, setUnit] = useState<RadiusUnit>(initialPrefs.unit);
@@ -101,9 +114,11 @@ export default function App() {
   const didInitRef = useRef(false);
   const mountedRef = useRef(true);
   const soundOnRef = useRef(soundOn);
+  const unitRef = useRef(unit);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const tickToggleRef = useRef(false);
   soundOnRef.current = soundOn;
+  unitRef.current = unit;
 
   const radiusKm = radiusToKm(radiusValue, unit);
 
@@ -168,6 +183,7 @@ export default function App() {
         const now = new Date();
         let places: Place[];
         let demo = false;
+        let effectiveRadiusKm = targetRadiusKm;
         try {
           const result = await loadPlacesNear(
             location.lat,
@@ -182,7 +198,10 @@ export default function App() {
           if (controller.signal.aborted) return;
           if (!options?.fallbackToDemo) throw error;
           demo = true;
-          places = createDemoPlaces(now).filter((place) => place.distanceKm <= targetRadiusKm + 0.05);
+          // Make sure the sample wheel is useful even when the live search radius
+          // is tiny (e.g. the 333 m default): widen the sample radius to 1.5 km.
+          effectiveRadiusKm = Math.max(targetRadiusKm, DEMO_FALLBACK_MIN_RADIUS_KM);
+          places = createDemoPlaces(now).filter((place) => place.distanceKm <= effectiveRadiusKm + 0.05);
         }
         if (controller.signal.aborted) return;
 
@@ -191,7 +210,7 @@ export default function App() {
           lat: location.lat,
           lon: location.lon,
           label: location.label,
-          radiusKm: targetRadiusKm,
+          radiusKm: effectiveRadiusKm,
           timezone: getTimezone(location.lat, location.lon),
           countryCode: demo ? DEFAULT_LOCATION.countryCode : location.countryCode,
           checkedAt: now,
@@ -208,6 +227,7 @@ export default function App() {
         if (demo) {
           setLocationText(DEFAULT_LOCATION.label);
           setSelectedLocation(DEFAULT_LOCATION);
+          setRadiusValue(kmToRadiusValue(effectiveRadiusKm, unitRef.current));
         }
       } catch (error) {
         if (controller.signal.aborted) return;
@@ -491,7 +511,7 @@ export default function App() {
     if (nextUnit === unit || isSpinning) return;
     const currentKm = radiusToKm(radiusValue, unit);
     const rawConverted = nextUnit === 'mi' ? currentKm * 0.621371 : currentKm;
-    const converted = Math.round(rawConverted * 10) / 10;
+    const converted = round3(rawConverted);
     const max = nextUnit === 'mi' ? 15 : 25;
     const clamped = Math.min(max, Math.max(0.1, converted || 0.1));
     setUnit(nextUnit);

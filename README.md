@@ -6,12 +6,12 @@ A Wheel of Names–style web app for deciding where to eat. Enter a location, pi
 >
 > **Mirror (Tailscale Funnel):** <https://boxed-nix.bison-ray.ts.net:10000/>
 
-![Wheel of Eats](https://img.shields.io/badge/data-OpenStreetMap-2a9d8f) ![Tests](https://img.shields.io/badge/tests-67%20passing-174d3b)
+![Wheel of Eats](https://img.shields.io/badge/data-OpenStreetMap-2a9d8f) ![Tests](https://img.shields.io/badge/tests-68%20passing-174d3b)
 
 ## What it does
 
 - **Location search** — type a city, neighbourhood, address, or `lat,lng`. Autocomplete is powered by Nominatim (OpenStreetMap). There's also a "use my current location" button and reverse geocoding.
-- **Fine-grained radius control** — 0.1–25 km or 0.1–15 mi. Drag the slider or tap the **− / +** buttons for 0.1 steps, or type an exact value to two decimals (10 m precision). The Overpass query receives the exact metre value (e.g. `around:2012` for 1.25 mi), and the map circle matches.
+- **Fine-grained radius control** — 0.1–25 km or 0.1–15 mi. Drag the slider or tap the **− / +** buttons for 0.1 steps, or type an exact value to three decimals (metre precision, e.g. `0.333 km`). Unit switches preserve the exact equivalent (0.333 km ↔ 0.207 mi). The Overpass query receives the exact metre value (e.g. `around:333` for the default, `around:2012` for 1.25 mi), and the map circle matches.
 - **Granular distance readouts** — metric labels use 10 m increments below 1 km and two decimals up to 9.99 km (`0.8 km` → `490 m`, `2.35 km`); imperial labels use 10 ft increments below 0.1 mi and two decimals up to 9.99 mi (`330 ft`, `1.25 mi`). Radius readouts show up to two decimals and trim trailing zeros.
 - **Filters**
   - **Open now / Any time** — opening hours are parsed and evaluated in the *searched city's* timezone, not the viewer's. Public-holiday rules are resolved using the location's country code.
@@ -25,8 +25,8 @@ A Wheel of Names–style web app for deciding where to eat. Enter a location, pi
 - **Fair sampling** — when more places match than fit on the wheel, a uniform random subset is chosen: every matching place has probability `limit / matches × 1 / limit = 1 / matches` of winning. **Reshuffle** draws a new subset.
 - **Winner card** — hours status, distance, address, website link, Google Maps walking directions, "Spin again", and "Remove & re-spin" (the winner is excluded and the wheel refills from the remaining matches).
 - **Shortlist** — scrollable list of the wheel spots with hours, distance, map link, and remove buttons.
-- **Ottawa default** — fresh visits open on **Ottawa, Ontario** (5 km radius) so the wheel is ready to spin immediately. Change the location to search anywhere.
-- **Fallback sample wheel** — if every Overpass mirror is unreachable on first load, the app clearly labels and loads a built-in sample Ottawa wheel so the demo still spins.
+- **Ottawa default at 333 m** — fresh visits open on **Ottawa, Ontario** with a default radius of **0.333 km (333 m)** so the wheel is ready to spin immediately. Change the location or radius to search anywhere.
+- **Fallback sample wheel** — if every Overpass mirror is unreachable on first load, the app clearly labels and loads a built-in sample Ottawa wheel. The sample radius is widened to at least 1.5 km so the fallback wheel still has plenty of spots even when the live search radius is 333 m.
 - **Polished responsive UI** — desktop three-zone layout, stacked mobile layout, reduced-motion support, keyboard-accessible combobox and controls, focus styles.
 
 ## Tech stack
@@ -86,7 +86,7 @@ npm start          # node server.mjs → http://127.0.0.1:4173
 ## Tests
 
 ```bash
-npm test           # 67 unit tests
+npm test           # 68 unit tests
 npm run build      # typecheck + production bundle
 ```
 
@@ -97,7 +97,7 @@ Unit tests cover:
 - filtering semantics (AND/OR), active-filter counts, descriptions
 - fair sampling (chi-square-like bounds over 6,000 draws)
 - Overpass query shape, OSM tag → `Place` parsing, cuisine taxonomy, dedupe, haversine distance
-- Ottawa default location + demo fallback data around the clock (all sample places within 5 km of downtown Ottawa)
+- Ottawa default location, 0.333 km default radius, and demo fallback data around the clock (all sample places within 5 km of downtown Ottawa, 12+ within the 1.5 km fallback radius)
 - metric/imperial distance and radius formatting at boundaries (metres/feet → km/mi, 10 m/10 ft rounding, 2-decimal precision, decimal trimming)
 
 The app was also verified end-to-end in headless Chromium with Playwright: 47 checks for live Overpass lookup, autocomplete, geolocation, spin/winner/list/map sync, re-spin, removal, filters, advanced panel, clear, km/mi switch, city change, mobile layout, sample fallback, zero-result flow, and 28 additional checks for the granular radius control (0.1 stepper, typed hundredths, clamping, unit conversion, exact Overpass metre values, fine distance labels, keyboard slider steps, mobile fit).
