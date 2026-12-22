@@ -1,0 +1,36 @@
+import { describe, expect, it } from 'vitest';
+import { createDemoPlaces, DEFAULT_LOCATION } from './demo';
+import { filterPlaces } from '../lib/filters';
+import { DEFAULT_FILTERS } from '../types';
+
+describe('demo wheel data', () => {
+  it('always has plenty of open spots, a closed one, and an unlisted one', () => {
+    // Check several times of day so the sample stays useful whenever it is needed.
+    for (const iso of ['2026-06-15T04:30:00Z', '2026-06-15T16:00:00Z', '2026-06-16T02:45:00Z']) {
+      const places = createDemoPlaces(new Date(iso));
+      const open = places.filter((p) => p.hours.state === 'open');
+      const closed = places.filter((p) => p.hours.state === 'closed');
+      const unknown = places.filter((p) => p.hours.state === 'unknown');
+      expect(open.length).toBeGreaterThanOrEqual(20);
+      expect(closed.length).toBeGreaterThanOrEqual(1);
+      expect(unknown.length).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it('all demo places sit within 5.2 km of the default location', () => {
+    const places = createDemoPlaces(new Date('2026-06-15T16:00:00Z'));
+    expect(places.length).toBeGreaterThanOrEqual(26);
+    for (const place of places) {
+      expect(place.distanceKm).toBeLessThan(5.2);
+      expect(DEFAULT_LOCATION.lat).toBeCloseTo(43.65348, 3);
+    }
+  });
+
+  it('supports a range of filters for the fallback wheel', () => {
+    const places = createDemoPlaces(new Date('2026-12-22T15:00:00Z'));
+    expect(filterPlaces(places, { ...DEFAULT_FILTERS, cuisines: ['pizza'] }).length).toBeGreaterThan(0);
+    expect(filterPlaces(places, { ...DEFAULT_FILTERS, cuisines: ['healthy'] }).length).toBeGreaterThan(0);
+    expect(filterPlaces(places, { ...DEFAULT_FILTERS, diets: ['vegan'] }).length).toBeGreaterThan(0);
+    expect(filterPlaces(places, { ...DEFAULT_FILTERS, cuisines: ['caribbean'] }).length).toBeGreaterThan(0);
+  });
+});
